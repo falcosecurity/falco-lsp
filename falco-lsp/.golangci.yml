@@ -59,6 +59,8 @@ linters:
         - style
     misspell:
       locale: US
+      ignore-rules:
+        - mitre # MITRE ATT&CK tag names (mitre_*); misspell suggests "miter"
     nolintlint:
       allow-unused: false # report any unused nolint directives
       require-explanation: true # require an explanation for nolint directives
