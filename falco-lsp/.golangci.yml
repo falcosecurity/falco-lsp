@@ -50,6 +50,11 @@ linters:
     goconst:
       min-len: 2
       min-occurrences: 2
+      # Newer goconst releases also count strings in composite literals; the
+      # schema package is made of data tables where constants would not help.
+      exclude-types:
+        - Call
+        - CompositeLit
     gocritic:
       enabled-tags:
         - diagnostic
@@ -87,7 +92,7 @@ linters:
     # - godox
     # - goerr113
     - goheader
-    - gomodguard
+    - gomodguard_v2
     # - gomnd
     - goprintffuncname
     - gosec
