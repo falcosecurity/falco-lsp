@@ -372,6 +372,7 @@ func runFormat(patterns []string, write, check, showDiff bool, tabSize int) erro
 			if !isFormatted {
 				// Preserve original file permissions
 				perm := fileInfo.Mode().Perm()
+				//nolint:gosec // G703: file is a path the user passed on the command line.
 				if err := os.WriteFile(file, []byte(formatted), perm); err != nil {
 					color.Red("Error writing %s: %v", file, err)
 					errorCount++
